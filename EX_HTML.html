@@ -6,7 +6,7 @@
     <title>Activity Dashboard</title>
 
 
-    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+    <script src="https://code.jquery.com/jquery-4.1.0.js"></script> // 버전 수정
 
 </head>
 <body>
@@ -95,10 +95,10 @@
         </main>
 
         <footer class="footer">
-            <button class="menu active">◎</button>
-            <button class="menu">●</button>
+            <button class="menu active">●</button> //아이콘 일관성 있도록 변경
             <button class="menu">♟</button>
-            <button class="menu">♧</button>
+            <button class="menu">♬</button>
+            <button class="menu">⚙</button>
         </footer>
     </div>
 
@@ -396,7 +396,7 @@
                 "border": "0",
                 "background": "none",
                 "color": "#bbb",
-                "font-size": "24px"
+                "font-size": "25px" // 기본 폰트 크기 조정
             });
 
             $(".menu.active").css("color", "#fff000");
@@ -419,10 +419,17 @@
             });
 
             // 하단 메뉴 클릭 이벤트
-            $(".menu").click(function () {
-                $(".menu").css("color", "#bbb");
-                $(this).css("color", "#fff000");
+            $(".menu").mouseenter(function () {
+            $(".menu").css("color", "#bbb");
+            $(this).css("color", "#fff000");
+            $(this).stop().animate({ fontSize: "30px" }, 200); //아이콘에 마우스를 올림(mouseenter)시 아이콘 30px로
             });
+
+            $(".menu").mouseleave(function () {
+            $(".menu").css("color", "#bbb");
+            $(this).stop().animate({ fontSize: "25px" }, 200); //mouseleave시 아이콘 25px로 원래대로 전환
+            });
+
 
             // join alert 클릭 이벤트
             $(".join").click(function () {
