@@ -423,7 +423,7 @@
             // Axios  사용하기
             async function getData() {
                 try {
-                    
+
                     const response = await axios.get("https://jsonplaceholder.typicode.com/posts");
 
                     // 받은 게시물 데이터를 하나씩 HTML로 만들기 * 이부분은 AI의 도움을 받아 제작함
@@ -452,18 +452,13 @@
                         $(".swiper-wrapper").append(slide);
                     });
 
-                    // 동적으로 생성된 카드에 디자인 적용
+                    // 이미지 짤림 현상 css 수정
                     $(".trend-card").css({
-                        "position": "relative",
-                        "flex": "0 0 78%",
+                        "width": "78%",
+                        "flex-shrink": "0",
                         "height": "255px",
-                        "display": "flex",
-                        "align-items": "flex-end",
-                        "padding": "18px",
                         "overflow": "hidden",
-                        "border-radius": "30px",
-                        "background": "linear-gradient(135deg, #333, #111)",
-                        "box-sizing": "border-box"
+                        "border-radius": "30px"
                     });
 
                     $(".trend-image").css({
@@ -519,7 +514,7 @@
                         "font-weight": "bold"
                     });
 
-                    // 데이터 생성이 끝난 뒤 Swiper 실행
+                    // 데이터 생성이 끝난 뒤 Swiper 실행 (AI 사용하여 간격수정함)
                     var trendSwiper = new Swiper(".trendSwiper", {
                         slidesPerView: 1.15,
                         spaceBetween: 14,
@@ -547,4 +542,4 @@
     </script>
 </body>
 
-</html> 
+</html>
