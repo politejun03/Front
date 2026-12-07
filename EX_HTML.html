@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Dashboard</title>
+
+
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <div class="profile">PROFILE</div>
+            <div class="welcome">
+                <h1>HI LEE SEOUNG JUN</h1>
+                <p>Welcome Back!</p>
+            </div>
+            <button class="info">ℹ</button>
+        </header>
+
+        <nav class="calendar">
+            <button class="day">MON<span>5</span></button>
+            <button class="day">TUE<span>6</span></button>
+            <button class="day">WEN<span>7</span></button>
+            <button class="day">THR<span>8</span></button>
+            <button class="day active">FRI<span>9</span></button>
+            <button class="day">SAT<span>10</span></button>
+        </nav>
+
+        <main class="main">
+            <section>
+                <h2>Recent Activity</h2>
+
+                <div class="activity">
+                    <div class="activity-info">
+                        <div class="activity-name">
+                            <span class="heart">♥</span> step
+                        </div>
+                        <div class="steps">
+                            <strong>3,246 steps</strong>
+                            <small>2.51km / 3s</small>
+                        </div>
+                    </div>
+                    <div class="bar-chart">BAR CHART AREA</div>
+                </div>
+
+                <div class="summary">
+                    <div class="summary-card">
+                        <div>
+                            <div class="summary-title">🔖 list</div>
+                            <strong>1,245 kcal</strong>
+                        </div>
+                        <div class="donut-chart"></div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div>
+                            <div class="summary-title">🔒 duration</div>
+                            <strong>123 mins</strong>
+                        </div>
+                        <div class="donut-chart"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="trend">
+                <h2>Trend Plans</h2>
+                <div class="slider">
+                    <div class="trend-card">
+                        <div class="trend-image">SWIPER IMAGE 01</div>
+                        <div class="trend-text">
+                            <h3>A day of tears,</h3>
+                            <div class="trend-bottom">
+                                <p>scuffles &amp; history as injury mars Canada's moment</p>
+                                <button class="join">join</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="trend-card">
+                        <div class="trend-image">SWIPER IMAGE 02</div>
+                        <div class="trend-text">
+                            <h3>Who's the winner?</h3>
+                            <div class="trend-bottom">
+                                <p>Let's make your history. You can win.</p>
+                                <button class="join">join</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <button class="menu active">◎</button>
+            <button class="menu">●</button>
+            <button class="menu">♟</button>
+            <button class="menu">♧</button>
+        </footer>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+
+            // 기본 화면 구현해보기
+            $("body").css({
+                "margin": "0",
+                "background-color": "#050505",
+                "color": "white",
+                "font-family": "Arial, sans-serif"
+            });
+
+            $("button").css({
+                "font-family": "Arial, sans-serif",
+                "cursor": "pointer"
+            });
+
+            $(".container").css({
+                "width": "100%",
+                "max-width": "480px",
+                "min-height": "100vh",
+                "margin": "0 auto",
+                "padding-bottom": "90px",
+                "box-sizing": "border-box",
+                "overflow": "hidden"
+            });
+
+            // 프로필 jquery로 구현
+            $(".header").css({
+                "display": "flex",
+                "align-items": "center",
+                "gap": "15px",
+                "padding": "22px",
+                "background": "linear-gradient(#252525, #111)"
+            });
+
+            $(".profile").css({
+                "width": "62px",
+                "height": "62px",
+                "border-radius": "50%",
+                "background-color": "#444",
+                "display": "flex",
+                "align-items": "center",
+                "justify-content": "center",
+                "color": "#ccc",
+                "font-size": "11px"
+            });
+
+            $(".welcome").css("flex", "1");
+
+            $(".welcome h1").css({
+                "margin": "0 0 7px",
+                "font-size": "17px"
+            });
+            $(".welcome p").css({
+                "margin": "0",
+                "color": "#aaa",
+                "font-size": "14px"
+            });
+
+            $(".info").css({
+                "border": "0",
+                "background": "none",
+                "color": "white",
+                "font-size": "25px"
+            });
+
+            // 날짜 선택 화면
+            $(".calendar").css({
+                "display": "flex",
+                "gap": "9px",
+                "padding": "17px 14px 20px"
+            });
+
+            $(".day").css({
+                "flex": "1",
+                "min-width": "0",
+                "height": "78px",
+                "border": "0",
+                "border-radius": "20px",
+                "background-color": "#202020",
+                "color": "white",
+                "font-weight": "bold"
+            });
+
+            $(".day span").css({
+                "display": "block",
+                "margin-top": "8px",
+                "color": "#777"
+            });
+
+            $(".day.active").css({
+                "background-color": "#fff000",
+                "color": "#222"
+            });
+            $(".day.active span").css("color", "#444");
+
+            // 본문 내용
+            $(".main").css({
+                "padding": "24px 22px"
+            });
+
+            $("h2").css({
+                "margin": "0 0 13px 3px",
+                "font-size": "21px"
+            });
+
+            // 카드
+            $(".activity").css({
+                "display": "flex",
+                "gap": "10px",
+                "min-height": "205px",
+                "padding": "20px",
+                "border-radius": "32px",
+                "background-color": "#141414"
+            });
+
+            $(".activity-info").css({
+                "flex": "1",
+                "display": "flex",
+                "flex-direction": "column"
+            });
+
+            $(".activity-name").css("font-weight", "bold");
+
+            $(".heart").css({
+                "display": "inline-flex",
+                "width": "30px",
+                "height": "30px",
+                "align-items": "center",
+                "justify-content": "center",
+                "margin-right": "7px",
+                "border-radius": "50%",
+                "background-color": "#fff000",
+                "color": "#111"
+            });
+
+            $(".steps").css({
+                "margin-top": "auto",
+                "padding-bottom": "25px"
+            });
+
+            $(".steps strong").css({
+                "display": "block",
+                "font-size": "23px"
+            });
+
+            $(".steps small").css({
+                "display": "block",
+                "margin": "7px 0 0 3px",
+                "color": "#777"
+            });
+
+            // 나중에 그래프 넣을 자리
+            $(".bar-chart").css({
+                "flex": "1",
+                "min-width": "0",
+                "min-height": "145px",
+                "display": "flex",
+                "align-items": "center",
+                "justify-content": "center",
+                "border": "1px dashed #333",
+                "border-radius": "15px",
+                "color": "#666",
+                "font-size": "11px"
+            });
+
+            // 요약카드
+            $(".summary").css({
+                "display": "flex",
+                "gap": "14px",
+                "margin-top": "17px"
+            });
+
+            $(".summary-card").css({
+                "flex": "1",
+                "min-width": "0",
+                "min-height": "112px",
+                "display": "flex",
+                "align-items": "center",
+                "justify-content": "space-between",
+                "gap": "5px",
+                "padding": "15px",
+                "border-radius": "30px",
+                "background-color": "#141414"
+            });
+
+            $(".summary-title").css({
+                "margin-bottom": "18px",
+                "font-weight": "bold"
+            });
+
+            $(".summary-card strong").css({
+                "font-size": "18px",
+                "white-space": "nowrap"
+            });
+
+            // 원형 그...도넛 차트 넣을 자리
+            $(".donut-chart").css({
+                "width": "58px",
+                "height": "58px",
+                "flex-shrink": "0",
+                "border": "8px solid #333",
+                "border-right-color": "#777",
+                "border-radius": "50%"
+            });
+
+            // 7. Trend Plans
+            $(".trend").css("margin-top", "20px");
+
+            $(".slider").css({
+                "display": "flex",
+                "gap": "14px",
+                "overflow": "hidden"
+            });
+
+            $(".trend-card").css({
+                "position": "relative",
+                "flex": "0 0 78%",
+                "min-height": "220px",
+                "display": "flex",
+                "align-items": "flex-end",
+                "padding": "18px",
+                "overflow": "hidden",
+                "border-radius": "30px",
+                "background": "linear-gradient(135deg, #333, #111)"
+            });
+
+            $(".trend-image").css({
+                "position": "absolute",
+                "top": "0",
+                "left": "0",
+                "width": "100%",
+                "height": "100%",
+                "display": "flex",
+                "align-items": "center",
+                "justify-content": "center",
+                "color": "#777",
+                "font-size": "12px"
+            });
+
+            $(".trend-text").css({
+                "position": "relative",
+                "z-index": "1"
+            });
+
+            $(".trend-text h3").css({
+                "margin": "0 0 8px",
+                "font-size": "21px"
+            });
+
+            $(".trend-bottom").css({
+                "display": "flex",
+                "align-items": "center",
+                "gap": "8px"
+            });
+
+            $(".trend-bottom p").css({
+                "flex": "1",
+                "margin": "0",
+                "font-size": "11px",
+                "line-height": "1.5"
+            });
+
+            $(".join").css({
+                "padding": "10px 17px",
+                "border": "0",
+                "border-radius": "25px",
+                "background-color": "#fff000",
+                "color": "#222",
+                "font-weight": "bold"
+            });
+
+            // 하단 메뉴
+            $(".footer").css({
+                "position": "fixed",
+                "bottom": "0",
+                "left": "50%",
+                "width": "100%",
+                "max-width": "480px",
+                "height": "75px",
+                "display": "flex",
+                "align-items": "center",
+                "justify-content": "space-around",
+                "transform": "translateX(-50%)",
+                "background-color": "#202020",
+                "border-top": "1px solid #333"
+            });
+
+            $(".menu").css({
+                "width": "45px",
+                "height": "45px",
+                "border": "0",
+                "background": "none",
+                "color": "#bbb",
+                "font-size": "24px"
+            });
+
+            $(".menu.active").css("color", "#fff000");
+
+            // 날짜 클릭 이벤트
+            $(".day").click(function () {
+                $(".day").css({
+                    "background-color": "#202020",
+                    "color": "white"
+                });
+
+                $(".day span").css("color", "#777");
+
+                $(this).css({
+                    "background-color": "#fff000",
+                    "color": "#222"
+                });
+
+                $(this).find("span").css("color", "#444");
+            });
+
+            // 하단 메뉴 클릭 이벤트
+            $(".menu").click(function () {
+                $(".menu").css("color", "#bbb");
+                $(this).css("color", "#fff000");
+            });
+
+            // join alert 클릭 이벤트
+            $(".join").click(function () {
+                alert("참여 버튼을 클릭했습니다.");
+            });
+
+        });
+    </script>
+</body>
+</html>
