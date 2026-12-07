@@ -94,8 +94,8 @@
             </section>
         </main>
 
-        <footer class="footer">
-            <button class="menu active">●</button> //아이콘 일관성 있도록 변경
+        <footer class="footer"> 
+            <button class="menu active">●</button> <!-- 아이콘 수정 일관성있게 수정 -->
             <button class="menu">♟</button>
             <button class="menu">♬</button>
             <button class="menu">⚙</button>
@@ -419,15 +419,19 @@
             });
 
             // 하단 메뉴 클릭 이벤트
-            $(".menu").mouseenter(function () {
-            $(".menu").css("color", "#bbb");
-            $(this).css("color", "#fff000");
-            $(this).stop().animate({ fontSize: "30px" }, 200); //아이콘에 마우스를 올림(mouseenter)시 아이콘 30px로
-            });
-
-            $(".menu").mouseleave(function () {
-            $(".menu").css("color", "#bbb");
-            $(this).stop().animate({ fontSize: "25px" }, 200); //mouseleave시 아이콘 25px로 원래대로 전환
+            $(".menu")
+            .mouseenter(function () {
+                $(".menu").css("color", "#bbb");
+                $(this)
+                .css("color", "#fff000")
+                .stop()
+                .animate({ fontSize: "33px" }, 200);
+            })
+            .mouseleave(function () {
+                $(".menu").css("color", "#bbb");
+                $(this)
+                .stop()
+                .animate({ fontSize: "25px" }, 200);
             });
 
 
