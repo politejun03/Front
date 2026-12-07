@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,8 +8,13 @@
 
 
     <script src="https://code.jquery.com/jquery-4.1.0.js"></script> // 버전 수정
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
+
 
 </head>
+
 <body>
 
     <div class="container">
@@ -65,36 +71,16 @@
                     </div>
                 </div>
             </section>
-
             <section class="trend">
                 <h2>Trend Plans</h2>
-                <div class="slider">
-                    <div class="trend-card">
-                        <div class="trend-image">SWIPER IMAGE 01</div>
-                        <div class="trend-text">
-                            <h3>A day of tears,</h3>
-                            <div class="trend-bottom">
-                                <p>scuffles &amp; history as injury mars Canada's moment</p>
-                                <button class="join">join</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="trend-card">
-                        <div class="trend-image">SWIPER IMAGE 02</div>
-                        <div class="trend-text">
-                            <h3>Who's the winner?</h3>
-                            <div class="trend-bottom">
-                                <p>Let's make your history. You can win.</p>
-                                <button class="join">join</button>
-                            </div>
-                        </div>
-                    </div>
+                <div class="swiper trendSwiper">
+                    <div class="swiper-wrapper"></div>
                 </div>
+                <p class="trend-message">게시물을 불러오는 중입니다...</p>
             </section>
         </main>
 
-        <footer class="footer"> 
+        <footer class="footer">
             <button class="menu active">●</button> <!-- 아이콘 수정 일관성있게 수정 -->
             <button class="menu">♟</button>
             <button class="menu">♬</button>
@@ -311,9 +297,8 @@
             // 7. Trend Plans
             $(".trend").css("margin-top", "20px");
 
-            $(".slider").css({
-                "display": "flex",
-                "gap": "14px",
+            $(".trendSwiper").css({
+                "width": "100%",
                 "overflow": "hidden"
             });
 
@@ -420,27 +405,146 @@
 
             // 하단 메뉴 클릭 이벤트
             $(".menu")
-            .mouseenter(function () {
-                $(".menu").css("color", "#bbb");
-                $(this)
-                .css("color", "#fff000")
-                .stop()
-                .animate({ fontSize: "33px" }, 200);
-            })
-            .mouseleave(function () {
-                $(".menu").css("color", "#bbb");
-                $(this)
-                .stop()
-                .animate({ fontSize: "25px" }, 200);
-            });
+                .mouseenter(function () {
+                    $(".menu").css("color", "#bbb");
+                    $(this)
+                        .css("color", "#fff000")
+                        .stop()
+                        .animate({ fontSize: "33px" }, 200);
+                })
+                .mouseleave(function () {
+                    $(".menu").css("color", "#bbb");
+                    $(this)
+                        .stop()
+                        .animate({ fontSize: "25px" }, 200);
+                });
 
 
-            // join alert 클릭 이벤트
-            $(".join").click(function () {
-                alert("참여 버튼을 클릭했습니다.");
+            // Axios  사용하기
+            async function getData() {
+                try {
+                    
+                    const response = await axios.get("https://jsonplaceholder.typicode.com/posts");
+
+                    // 받은 게시물 데이터를 하나씩 HTML로 만들기 * 이부분은 AI의 도움을 받아 제작함
+                    $.each(response.data, function (index, item) {
+
+                        var slide = $("<div>").addClass("trend-card swiper-slide");
+                        var imageBox = $("<div>").addClass("trend-image");
+                        var image = $("<img>")
+                            .attr("src", "https://picsum.photos/seed/" + item.id + "/600/400")
+                            .attr("alt", item.title);
+
+                        var textBox = $("<div>").addClass("trend-text");
+                        var title = $("<h3>").text(item.title);
+                        var bottom = $("<div>").addClass("trend-bottom");
+                        var description = $("<p>").text(item.body);
+                        var join = $("<button>").addClass("join").text("join");
+
+                        imageBox.append(image);
+                        bottom.append(description);
+                        bottom.append(join);
+                        textBox.append(title);
+                        textBox.append(bottom);
+                        slide.append(imageBox);
+                        slide.append(textBox);
+
+                        $(".swiper-wrapper").append(slide);
+                    });
+
+                    // 동적으로 생성된 카드에 디자인 적용
+                    $(".trend-card").css({
+                        "position": "relative",
+                        "flex": "0 0 78%",
+                        "height": "255px",
+                        "display": "flex",
+                        "align-items": "flex-end",
+                        "padding": "18px",
+                        "overflow": "hidden",
+                        "border-radius": "30px",
+                        "background": "linear-gradient(135deg, #333, #111)",
+                        "box-sizing": "border-box"
+                    });
+
+                    $(".trend-image").css({
+                        "position": "absolute",
+                        "top": "0",
+                        "left": "0",
+                        "width": "100%",
+                        "height": "100%"
+                    });
+
+                    $(".trend-image img").css({
+                        "width": "100%",
+                        "height": "100%",
+                        "object-fit": "cover"
+                    });
+
+                    $(".trend-text").css({
+                        "position": "absolute",
+                        "left": "0",
+                        "bottom": "0",
+                        "z-index": "1",
+                        "width": "100%",
+                        "padding": "55px 18px 18px",
+                        "box-sizing": "border-box",
+                        "background": "linear-gradient(transparent, rgba(0,0,0,0.88))",
+                        "color": "white"
+                    });
+
+                    $(".trend-text h3").css({
+                        "margin": "0 0 8px",
+                        "font-size": "21px"
+                    });
+
+                    $(".trend-bottom").css({
+                        "display": "flex",
+                        "align-items": "center",
+                        "gap": "8px"
+                    });
+
+                    $(".trend-bottom p").css({
+                        "flex": "1",
+                        "margin": "0",
+                        "font-size": "11px",
+                        "line-height": "1.5"
+                    });
+
+                    $(".join").css({
+                        "padding": "10px 17px",
+                        "border": "0",
+                        "border-radius": "25px",
+                        "background-color": "#fff000",
+                        "color": "#222",
+                        "font-weight": "bold"
+                    });
+
+                    // 데이터 생성이 끝난 뒤 Swiper 실행
+                    var trendSwiper = new Swiper(".trendSwiper", {
+                        slidesPerView: 1.15,
+                        spaceBetween: 14,
+                        grabCursor: true
+                    });
+
+                    $(".trend-message").hide();
+
+                } catch (error) {
+                    // 요청 실패 시 오류 처리
+                    console.error("데이터 통신 실패 이유:", error.message);
+                    $(".trend-message").text("게시물을 불러오지 못했습니다. 인터넷 연결을 확인해주세요.");
+                    alert("데이터를 불러오는데 실패했습니다. 인터넷 연결을 확인해주세요.");
+                }
+            }
+
+            getData();
+
+            // Join 버튼 클릭 이벤트
+            $(document).on("click", ".join", function () {
+                alert("참여하시겠습니까?"); //멘트 변경
             });
 
         });
     </script>
 </body>
-</html>
+
+</html> 
