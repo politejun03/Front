@@ -60,10 +60,11 @@
                 <div class="summary">
                     <div class="summary-card">
                         <div>
-                            <div class="summary-title">🔖 list</div>
-                            <strong>1,245 kcal</strong>
+                            <div class="summary-title">Weather</div>
+                            <strong id="weatherTemp">--°C</strong>
+                            <small id="weatherText">날씨 확인 중...</small> <!--로딩 중일때의 텍스트를 설정-->
                         </div>
-                        <div class="donut-chart"></div>
+                        <div class="weather-icon">☀️</div> <!--기존의 도넛으로 예정되어있는 기능을 수정--> 
                     </div>
 
                     <div class="summary-card">
@@ -288,7 +289,20 @@
                 "white-space": "nowrap"
             });
 
-            // 도넛는 구현하지 않고 유지한다.
+            // 도넛에서 weather로 변경 css 또한 수정
+            $(".weather-icon").css({ 
+                "font-size": "30px",
+                "flex-shrink": "0"
+            });
+
+            $("#weatherText").css({
+                "display": "block",
+                "margin-top": "6px",
+                "font-size": "11px",
+                "color": "#aaa"
+            });
+
+            // 도넛은 일단 유지
             $(".donut-chart").css({
                 "width": "58px",
                 "height": "58px",
@@ -542,6 +556,50 @@
 
             getData();
 
+            // Axios로 현재 날씨 가져오기
+            async function weatherGet() {
+                try {
+                    const response = await axios.get(
+                        "https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current=temperature_2m,weather_code"
+                    );
+
+                    const current = response.data.current;
+                    const code = current.weather_code;
+
+                    $("#weatherTemp").text(current.temperature_2m + "°C");
+                    $("#weatherText").text(getWeatherDes(code));
+                    $(".weather-icon").text(getWeatherIcon(code));
+
+                } catch (error) {
+                    console.log("날씨 조회 실패:", error.message);
+                    $("#weatherText").text("날씨를 불러오지 못했습니다."); // error 처리 jquery와 연결
+                }
+            }
+
+            function getWeatherDes(code) {
+                if (code === 0) return "맑음";
+                if (code <= 3) return "구름 / 흐림";
+                if (code <= 48) return "안개";
+                if (code <= 67) return "비";
+                if (code <= 77) return "눈";
+                if (code <= 82) return "소나기";
+                if (code >= 95) return "뇌우";
+                return "날씨 정보";
+            }
+
+            function getWeatherIcon(code) {
+                if (code === 0) return "☀️";
+                if (code <= 3) return "⛅";
+                if (code <= 48) return "🌫️";
+                if (code <= 67) return "🌧️";
+                if (code <= 77) return "❄️";
+                if (code <= 82) return "🌦️";
+                if (code >= 95) return "⛈️";
+                return "🌤️";
+            }
+
+            weatherGet();
+
             // Join 버튼 클릭 이벤트
             $(document).on("click", ".join", function () {
                 alert("참여를 완료했습니다."); //멘트 2차수정 했어요
@@ -585,7 +643,7 @@
 
             options: { //AI 통한 검색 및 라이브러리 검색해서 찾아냈음!!
                 responsive: true,
-                maintainAspectRatio: false, 
+                maintainAspectRatio: false,
 
                 plugins: {
                     legend: {
@@ -675,6 +733,8 @@
             $(".steps strong").text(
                 stepData[day].toLocaleString() + " steps"
             );
+
+
 
         });
     </script>
