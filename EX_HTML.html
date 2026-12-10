@@ -745,7 +745,7 @@
                 "color": "#333333"
             });
 
-            // 선택한 요일의 막대 강조
+            // 선택한 요일의 막대 강조하기
             var days = ["MON", "TUE", "WED", "THR", "FRI", "SAT"];
             var index = days.indexOf(day);
 
@@ -771,6 +771,20 @@
 
 
         });
+        function getDate() {
+            var today = new Date();
+            var num = (today.getDay() + 6) % 7; // 월이 0 일이 6으로 수정
+
+            $(".day").each(function (i) {
+                var d = new Date();
+                d.setDate(today.getDate() - num + i);
+                $(this).find("span").text(d.getDate());
+            });
+
+            $(".day").eq(num).click(); // 오늘 요일을 선택하는 click과 AI를 통해서 찾아낸 메서드 eq(num) num 버튼 중 하나 골라서 click()
+            //마치 사용자가 누른 것 처럼 클릭한다.
+        }
+        $(getDate);
     </script>
 </body>
 
