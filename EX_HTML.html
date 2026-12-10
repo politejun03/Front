@@ -9,8 +9,10 @@
 
     <script src="https://code.jquery.com/jquery-4.1.0.js"></script> <!-- 버전 수정 -->
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.css" /> <!--AI 도움을 받은 서버 주소-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.css" />
+    <!--AI 도움을 받은 서버 주소-->
     <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 
 </head>
@@ -28,12 +30,12 @@
         </header>
 
         <nav class="calendar">
-            <button class="day">MON<span>5</span></button>
-            <button class="day">TUE<span>6</span></button>
-            <button class="day">WEN<span>7</span></button>
-            <button class="day">THR<span>8</span></button>
-            <button class="day active">FRI<span>9</span></button>
-            <button class="day">SAT<span>10</span></button>
+            <button class="day" data-day="MON">MON<span>5</span></button>
+            <button class="day" data-day="TUE">TUE<span>6</span></button>
+            <button class="day" data-day="WED">WEN<span>7</span></button>
+            <button class="day" data-day="THR">THR<span>8</span></button>
+            <button class="day active" data-day="FRI">FRI<span>9</span></button>
+            <button class="day" data-day="SAT">SAT<span>10</span></button>
         </nav>
 
         <main class="main">
@@ -50,7 +52,9 @@
                             <small>2.51km / 3s</small>
                         </div>
                     </div>
-                    <div class="bar-chart">BAR CHART AREA</div>
+                    <div class="bar-chart">
+                        <canvas id="stepChart"></canvas> <!--기존의 div를 chart.js 이용해서 변경-->>
+                    </div>
                 </div>
 
                 <div class="summary">
@@ -284,7 +288,7 @@
                 "white-space": "nowrap"
             });
 
-            // 원형 그...도넛 차트 넣을 자리
+            // 도넛는 구현하지 않고 유지한다.
             $(".donut-chart").css({
                 "width": "58px",
                 "height": "58px",
@@ -514,12 +518,12 @@
                         "font-weight": "bold"
                     });
 
-                    // 데이터 생성이 끝난 뒤 Swiper 실행 (AI 사용하여 간격수정함)
+                    // 데이터 생성이 끝난 뒤 Swiper 실행 (AI 사용하여 여백을 계산하여 수정하였음)
                     var trendSwiper = new Swiper(".trendSwiper", {
                         slidesPerView: 1.15,
                         spaceBetween: 14,
                         grabCursor: true,
-                        autoplay:{ //📌자동재생 기능 추가
+                        autoplay: { //자동재생 기능 추가 했어용
                             delay: 3000,
                             disableOnInteraction: false,
                         },
@@ -540,8 +544,137 @@
 
             // Join 버튼 클릭 이벤트
             $(document).on("click", ".join", function () {
-                alert("참여하시겠습니까?"); //멘트 변경
+                alert("참여를 완료했습니다."); //멘트 2차수정 했어요
             });
+
+        });
+        // 요일별 걸음수 설정 임의값을 사용했음
+        var stepData = {
+            MON: 3240,
+            TUE: 5120,
+            WED: 4300,
+            THR: 2100,
+            FRI: 6200,
+            SAT: 3900
+        };
+
+        // chart.js 막대 그래프 사용했음
+        var chart = new Chart($("#stepChart"), {
+            type: "bar",
+
+            data: {
+                labels: ["M", "T", "W", "T", "F", "S"],
+
+                datasets: [{
+                    label: "Steps",
+                    data: [3246, 5120, 4300, 2100, 6200, 3900],
+
+                    backgroundColor: [
+                        "#555555",
+                        "#555555",
+                        "#555555",
+                        "#555555",
+                        "#ffff00",
+                        "#555555"
+                    ],
+
+                    borderRadius: 10, //AI에서 border 크기를 찾아서 수정함
+                    borderWidth: 0
+                }]
+            },
+
+            options: { //AI 통한 검색 및 라이브러리 검색해서 찾아냈음!!
+                responsive: true,
+                maintainAspectRatio: false, 
+
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+
+                tooltip: {
+                    enabled: true,
+                    backgroundColor: "#222222",
+                    titleColor: "#ffffff",
+                    bodyColor: "#ffff00",
+                    padding: 10,
+                    displayColors: false
+                }
+            },
+
+            scales: {
+                y: {
+                    display: false,
+                    beginAtZero: true
+                },
+
+                x: {
+                    grid: {
+                        display: false
+                    },
+
+                    border: {
+                        display: false
+                    },
+
+                    ticks: {
+                        color: "#777777",
+                        font: {
+                            size: 12,
+                            weight: "bold"
+                        }
+                    }
+                }
+            },
+
+            layout: {
+                padding: {
+                    top: 5,
+                    bottom: 0
+                }
+            }
+        }
+        );
+
+        // 요일을 클릭할때 생기는 이벤트, jqeury 및 chart.js 디자인 변경
+        $(".day").click(function () {
+
+            var day = $(this).data("day");
+
+            // 선택된 요일 변경
+            $(".day").css({
+                "background-color": "#222222",
+                "color": "white"
+            });
+
+            $(this).css({
+                "background-color": "#ffff00",
+                "color": "#333333"
+            });
+
+            // 선택한 요일의 막대 강조
+            var days = ["MON", "TUE", "WED", "THR", "FRI", "SAT"];
+            var index = days.indexOf(day);
+
+            var colors = [
+                "#555555",
+                "#555555",
+                "#555555",
+                "#555555",
+                "#555555",
+                "#555555"
+            ];
+
+            colors[index] = "#ffff00";
+
+            chart.data.datasets[0].backgroundColor = colors;
+            chart.update();
+
+            // 걸음 수 변경하는 코드를 사용햇음
+            $(".steps strong").text(
+                stepData[day].toLocaleString() + " steps"
+            );
 
         });
     </script>
