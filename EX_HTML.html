@@ -64,15 +64,16 @@
                             <strong id="weatherTemp">--°C</strong>
                             <small id="weatherText">날씨 확인 중...</small> <!--로딩 중일때의 텍스트를 설정-->
                         </div>
-                        <div class="weather-icon">☀️</div> <!--기존의 도넛으로 예정되어있는 기능을 수정--> 
+                        <div class="weather-icon">☀️</div> <!--기존의 도넛으로 예정되어있는 기능을 수정-->
                     </div>
 
                     <div class="summary-card">
                         <div>
-                            <div class="summary-title">🔒 duration</div>
-                            <strong>123 mins</strong>
+                            <div class="summary-title">Exchange Rate</div> <!--날씨와 동일한 레이아웃으로 만듦-->
+                            <strong id="rateValue">원 --</strong>
+                            <small id="rateText">1 USD 기준</small>
                         </div>
-                        <div class="donut-chart"></div>
+                        <div class="rate-icon">💱</div>
                     </div>
                 </div>
             </section>
@@ -290,12 +291,25 @@
             });
 
             // 도넛에서 weather로 변경 css 또한 수정
-            $(".weather-icon").css({ 
+            $(".weather-icon").css({
                 "font-size": "30px",
                 "flex-shrink": "0"
             });
 
             $("#weatherText").css({
+                "display": "block",
+                "margin-top": "6px",
+                "font-size": "11px",
+                "color": "#aaa"
+            });
+
+            // 환율 표시
+            $(".rate-icon").css({
+                "font-size": "30px",
+                "flex-shrink": "0"
+            });
+
+            $("#rateText").css({
                 "display": "block",
                 "margin-top": "6px",
                 "font-size": "11px",
@@ -556,7 +570,7 @@
 
             getData();
 
-            // Axios로 현재 날씨 가져오기
+            // 현재 날씨 가져오기
             async function weatherGet() {
                 try {
                     const response = await axios.get(
@@ -599,6 +613,26 @@
             }
 
             weatherGet();
+
+            // 달러 환율 가져오기
+            async function getRate() {
+                try {
+                    const response = await axios.get(
+                        "https://api.frankfurter.dev/v1/latest?base=USD&symbols=KRW"
+                    );
+
+                    const rate = response.data.rates.KRW;
+
+                    $("#rateValue").text("₩ " + rate.toLocaleString("ko-KR"));
+                    $("#rateText").text("1 USD 기준");
+
+                } catch (error) {
+                    console.log("환율 조회 실패:", error.message);
+                    $("#rateValue").text("조회 실패");
+                    $("#rateText").text("환율을 불러오지 못했습니다.");
+                }
+            }
+            getRate();
 
             // Join 버튼 클릭 이벤트
             $(document).on("click", ".join", function () {
